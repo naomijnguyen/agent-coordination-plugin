@@ -84,6 +84,10 @@ See [OVERVIEW.md](plugins/5-agents-1-repo/skills/bootwitch-agents/OVERVIEW.md) f
 7. Update touched-project documentation from accepted evidence.
 8. Keep shared-checkout Git operations serial and owned by the integration lead.
 
+## Where to edit
+
+[bootwitch-agents](https://github.com/naomijnguyen/bootwitch-agents) is the single source for the skill. This repository only packages it as a plugin, so do not edit the files under `plugins/5-agents-1-repo/skills/` here. With both repositories checked out side by side, run `./sync.sh --apply` to copy changes across and `./sync.sh --check` to confirm they match.
+
 ## Copyright
 
 Copyright (c) 2026 Jennifer Naomi Nguyen. All rights reserved. Third-party components remain under their own licenses.

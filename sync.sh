@@ -9,19 +9,22 @@
 #
 #   ./sync.sh              show what would change (default; writes nothing)
 #   ./sync.sh --apply      write the changes
+#   ./sync.sh --check      write nothing; exit 1 if the two copies differ
 #   SOURCE=/path ./sync.sh use a different source checkout
 
 set -eu
 
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-source_dir=${SOURCE:-$(CDPATH= cd -- "$repo_dir/../../AGENTS" 2>/dev/null && pwd || true)}
+source_dir=${SOURCE:-$(CDPATH= cd -- "$repo_dir/../bootwitch-agents" 2>/dev/null && pwd || true)}
 dest_dir="$repo_dir/plugins/5-agents-1-repo/skills/bootwitch-agents"
 
 apply=0
+check=0
 case "${1:-}" in
   --apply) apply=1 ;;
+  --check) check=1 ;;
   ''|--dry-run) ;;
-  *) printf 'Usage: %s [--apply]\n' "$0" >&2; exit 64 ;;
+  *) printf 'Usage: %s [--apply|--check]\n' "$0" >&2; exit 64 ;;
 esac
 
 [ -n "$source_dir" ] && [ -d "$source_dir" ] || {
@@ -40,7 +43,7 @@ changed=0
 for item in $items; do
   src="$source_dir/$item"
   dst="$dest_dir/$item"
-  [ -e "$src" ] || { printf 'missing in source, skipped: %s\n' "$item" >&2; continue; }
+  [ -e "$src" ] || { printf 'missing in source, skipped: %s\n' "$item" >&2; changed=1; continue; }
   if diff -qr "$src" "$dst" >/dev/null 2>&1; then
     continue
   fi
@@ -60,6 +63,9 @@ if [ "$changed" -eq 0 ]; then
   printf 'Already in sync with %s\n' "$source_dir"
 elif [ "$apply" -eq 1 ]; then
   printf '\nApplied. Review with: git -C %s diff\n' "$repo_dir"
+elif [ "$check" -eq 1 ]; then
+  printf '\nOut of sync. Edit bootwitch-agents, then run: ./sync.sh --apply\n' >&2
+  exit 1
 else
   printf '\nNothing written. Re-run with --apply to sync.\n'
 fi
