@@ -1,4 +1,6 @@
-# 5 Agents, 1 Repo
+# Agent Coordination Plugin
+
+The plugin is still called `5-agents-1-repo`.
 
 **Five agents, one repo.** A Claude Code plugin for coordinating parallel coding agents
 working in the same repository without overwriting each other's assumptions.
@@ -22,14 +24,14 @@ The method grew out of **Bootwitch Doctor**, a five-agent repository repair expe
 ## Install
 
 ```bash
-/plugin marketplace add naomijnguyen/5-agents-1-repo
+/plugin marketplace add naomijnguyen/agent-coordination-plugin
 /plugin install 5-agents-1-repo
 ```
 
 Invoke the skill with `/bootwitch-agents`.
 
 For Codex, or to install as a plain skill without the plugin system, use the sibling
-repository [bootwitch-agents](https://github.com/naomijnguyen/bootwitch-agents).
+repository [agent-coordination-toolkit](https://github.com/naomijnguyen/agent-coordination-toolkit).
 
 ## Start A Session
 
@@ -86,7 +88,7 @@ See [OVERVIEW.md](plugins/5-agents-1-repo/skills/bootwitch-agents/OVERVIEW.md) f
 
 ## Where to edit
 
-[bootwitch-agents](https://github.com/naomijnguyen/bootwitch-agents) is the single source for the skill. This repository only packages it as a plugin, so do not edit the files under `plugins/5-agents-1-repo/skills/` here. With both repositories checked out side by side, run `./sync.sh --apply` to copy changes across and `./sync.sh --check` to confirm they match.
+[agent-coordination-toolkit](https://github.com/naomijnguyen/agent-coordination-toolkit) is the single source for the skill. This repository only packages it as a plugin, so do not edit the files under `plugins/5-agents-1-repo/skills/` here. With both repositories checked out side by side, run `./sync.sh --apply` to copy changes across and `./sync.sh --check` to confirm they match.
 
 ## Copyright
 

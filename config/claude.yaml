@@ -5,6 +5,6 @@ interface:
 
 install:
   method: plugin
-  marketplace: "naomijnguyen/5-agents-1-repo"
+  marketplace: "naomijnguyen/agent-coordination-plugin"
   command: "/plugin install 5-agents-1-repo"
   invoke: "/bootwitch-agents"
