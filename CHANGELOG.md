@@ -5,6 +5,7 @@
 - sync.sh now finds a bootwitch-agents checkout beside this one; the old default path no longer existed.
 - Added sync.sh --check, which exits 1 when the packaged skill differs from its source.
 - README states that bootwitch-agents is the single source for the skill.
+- Removed the MIT license and marked the plugin manifest as unlicensed. The README now states that all rights are reserved.
 
 ## v0.3.1 - 2026-09-16
 
