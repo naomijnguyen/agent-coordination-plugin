@@ -1,0 +1,28 @@
+{
+  "about": "Shows that the plugin matches its source and its files are valid.",
+  "suites": [
+    {
+      "name": "Matches its source",
+      "checks": "The packaged skill is the same as the toolkit it is copied from.",
+      "run": "./sync.sh --check"
+    },
+    {
+      "name": "JSON files",
+      "checks": "Every JSON file is valid.",
+      "check": "json"
+    },
+    {
+      "name": "Shell syntax",
+      "checks": "Every shell script can be read by Bash.",
+      "check": "shell-syntax"
+    },
+    {
+      "name": "Guide links",
+      "checks": "Links between the guides lead to files that exist.",
+      "check": "markdown-links"
+    }
+  ],
+  "gaps": [
+    "Installing the plugin is not tested."
+  ]
+}
