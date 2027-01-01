@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The plugin moved to agent-coordination-toolkit, starting with v0.4.0.
 - sync.sh now finds a bootwitch-agents checkout beside this one; the old default path no longer existed.
 - Added sync.sh --check, which exits 1 when the packaged skill differs from its source.
 - README states that bootwitch-agents is the single source for the skill.

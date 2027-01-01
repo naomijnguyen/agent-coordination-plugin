@@ -1,5 +1,13 @@
 # Agent Coordination Plugin
 
+> **This plugin moved.** It now lives in [agent-coordination-toolkit](https://github.com/naomijnguyen/agent-coordination-toolkit), which has the newest version. Installs from this repository still work, but they won't get updates. To switch:
+>
+> ```text
+> /plugin marketplace remove 5-agents-1-repo
+> /plugin marketplace add naomijnguyen/agent-coordination-toolkit
+> /plugin install 5-agents-1-repo@5-agents-1-repo
+> ```
+
 The plugin is still called `5-agents-1-repo`.
 
 **Five agents, one repo.** A Claude Code plugin for coordinating parallel coding agents
